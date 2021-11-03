@@ -41,10 +41,12 @@ o start do minikube foi realizado com a seguinte linha de comando
 
 
 ## Referencias 
-https://github.com/kubernetes/minikube/issues/5532
-https://stackoverflow.com/questions/45836296/error-with-pre-create-check-vboxmanage-not-found-make-sure-virtualbox-is-inst
-https://github.com/docker/machine
-https://github.com/docker/machine/issues/4590
-https://docs.docker.com/compose/install/
-https://github.com/manusa/actions-setup-minikube/issues/7
-https://minikube.sigs.k8s.io/docs/drivers/none/ (main page) 
+> *  _https://github.com/kubernetes/minikube/issues/5532_
+> *  _https://stackoverflow.com/questions/45836296/error-with-pre-create-check-vboxmanage-not-found-make-sure-virtualbox-is-inst_
+> *  _https://github.com/docker/machine_
+> *  _https://github.com/docker/machine/issues/4590_
+> *  _https://docs.docker.com/compose/install/_
+> *  _https://github.com/manusa/actions-setup-minikube/issues/7_
+> *  _https://minikube.sigs.k8s.io/docs/drivers/none/ (main read) _
+> *  _https://phoenixnap.com/kb/install-minikube-on-ubuntu (main read)_
+> *  _https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/ (main read)  _
