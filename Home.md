@@ -26,3 +26,7 @@ Instalando o minikube, os comandos foram coletados diretamente do site do Kubern
  `apt install conntrack docker-compose`
 4. Demais instalados mais que possívelmente não foi utilizado nos testes
  `apt install virtualbox docker` 
+
+### Iniciando o Minikube
+
+Aqui encontrei bastante problemas para iniciar minikube com a VM, muitos relacionados a ausência do docker, da instalação do pacote do virtualbox, e do conntrack. Embora esses modulos tenham sido instalados, outros problemas com o docker-machine (deprecated) foram encontrados, o que foi sanado com a instalação do docker-compose e o start do processo desse modulo, o conntrack foi obrigatório para o start do minikube, e, no fim, não foi utilizado o modulo do virtualbox. 
