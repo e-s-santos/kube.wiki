@@ -42,7 +42,13 @@ o start do minikube foi realizado com a seguinte linha de comando
 
 Arquivo yaml testado consta no repositório. 
 
-`kubectl apply -f <arquivo>  `
+`kubectl apply -f <arquivo> `
+
+`kubectl get pods`
+
+`kubectl get deployments`
+
+`kubectl get ingress`
 
 ## Referencias 
 > *  _https://github.com/kubernetes/minikube/issues/5532_
