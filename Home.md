@@ -37,3 +37,14 @@ o start do minikube foi realizado com a seguinte linha de comando
 
  A primeira execução é para downloads adicionais que é realizado e o start em definido, a saída neste teste foi a seguinte: 
 ![image one](https://github.com/e-s-santos/kube/blob/main/imsg.PNG)
+
+
+
+## Referencias 
+https://github.com/kubernetes/minikube/issues/5532
+https://stackoverflow.com/questions/45836296/error-with-pre-create-check-vboxmanage-not-found-make-sure-virtualbox-is-inst
+https://github.com/docker/machine
+https://github.com/docker/machine/issues/4590
+https://docs.docker.com/compose/install/
+https://github.com/manusa/actions-setup-minikube/issues/7
+https://minikube.sigs.k8s.io/docs/drivers/none/ (main page) 
