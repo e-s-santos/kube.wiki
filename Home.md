@@ -38,7 +38,11 @@ o start do minikube foi realizado com a seguinte linha de comando
  A primeira execução é para downloads adicionais que é realizado e o start em definido, a saída neste teste foi a seguinte: 
 ![image one](https://github.com/e-s-santos/kube/blob/main/imsg.PNG)
 
+### Subindo PODs e outras configurações. 
 
+Arquivo yaml testado consta no repositório. 
+
+`kubectl apply -f <arquivo> 
 
 ## Referencias 
 > *  _https://github.com/kubernetes/minikube/issues/5532_
