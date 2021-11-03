@@ -19,10 +19,10 @@ A instalação abaixo funcionou bem em um VM com Virtualbox, mas não interagiu 
 Instalando o minikube, os comandos foram coletados diretamente do site do Kubernets 
 
 1. Baixando
-`curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64`
+ `curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64`
 2. Instalando 
-`sudo install minikube-linux-arm64 /usr/local/bin/minikube`
+ `sudo install minikube-linux-arm64 /usr/local/bin/minikube`
 3. instalando o conntrack, docker-compose 
-`apt install conntrack docker-compose`
+ `apt install conntrack docker-compose`
 4. Demais instalados mais que possívelmente não foi utilizado nos testes
-`apt install virtualbox docker` 
+ `apt install virtualbox docker` 
