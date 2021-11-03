@@ -49,4 +49,5 @@ o start do minikube foi realizado com a seguinte linha de comando
 > *  _https://github.com/manusa/actions-setup-minikube/issues/7_
 > *  _https://minikube.sigs.k8s.io/docs/drivers/none/ (main read) _
 > *  _https://phoenixnap.com/kb/install-minikube-on-ubuntu (main read)_
-> *  _https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/ (main read)  _
+> *  _https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/_ (main read)
+> *  _https://www.treinaweb.com.br/painel/cursos/kubernetes-fundamentos/_ (main) 
