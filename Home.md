@@ -1,6 +1,6 @@
 Instalando o Kubernets, Minikube em Ubuntu. 
 
-* Sistema operacional = Ubuntun Server 20.4.3 
+* Sistema operacional : Ubuntun Server 20.4.3 
 
 ### Kubectl 
 A instalação abaixo funcionou bem em um VM com Virtualbox, mas não interagiu bem com um Raspberry PI 3.
