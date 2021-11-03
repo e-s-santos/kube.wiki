@@ -36,4 +36,4 @@ o start do minikube foi realizado com a seguinte linha de comando
 `minikube start --driver=none`
 
  A primeira execução é para downloads adicionais que é realizado e o start em definido, a saída neste teste foi a seguinte: 
-
+![image one](https://github.com/e-s-santos/kube/blob/main/imsg.PNG)
