@@ -23,6 +23,6 @@ Instalando o minikube, os comandos foram coletados diretamente do site do Kubern
 2. Instalando 
 `sudo install minikube-linux-arm64 /usr/local/bin/minikube`
 3. instalando o conntrack, docker-compose 
-apt install conntrack docker-compose 
+`apt install conntrack docker-compose`
 4. Demais instalados mais que possívelmente não foi utilizado nos testes
-apt install virtualbox docker 
+`apt install virtualbox docker` 
