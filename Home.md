@@ -3,7 +3,7 @@ Instalando o Kubernets, Minikube em Ubuntu.
 * Sistema operacional : Ubuntun Server 20.4.3 
 
 ### Kubectl 
-A instalação abaixo funcionou bem em um VM com Virtualbox, mas não interagiu bem com um Raspberry PI 3.
+A instalação funcionou bem em um VM em Virtualbox, mas não interagiu bem com um Raspberry PI 3.
 
 1. Baixando 
 `curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"`
@@ -29,7 +29,7 @@ Instalando o minikube, os comandos foram coletados diretamente do site do Kubern
 
 ### Iniciando o Minikube
 
-Aqui encontrei bastante problemas para iniciar minikube com a VM, muitos relacionados a ausência do docker, da instalação do pacote do virtualbox, e do conntrack. Embora esses modulos tenham sido instalados, outros problemas com o docker-machine (deprecated) foram encontrados, o que foi sanado com a instalação do docker-compose e o start do processo desse modulo, o conntrack foi obrigatório para o start do minikube, e, no fim, não foi utilizado o modulo do virtualbox. 
+Nos primeiros inicios foram encontrados problemas relacionados a ausência do docker e outros pacotes necessários; virtualbox e conntrack são necessários para o funcionamento. Outros problemas foram encontrados e resolvidos com um restart. 
 
 o start do minikube foi realizado com a seguinte linha de comando
 
