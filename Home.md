@@ -6,4 +6,4 @@ Para validar algumas das funcionalidades do Kubernetes, vamos configurar um proj
 2. O ambiente fará a recepção deste arquivo, controlando e processando os arquivos; 
 3. e por fim, fornecendo os resultados. 
 
-
+![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.jpg)
