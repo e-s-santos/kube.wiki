@@ -20,7 +20,7 @@ Como processo de usuário de "negócio", veremos o seguinte fluxo:
 
 Nota.: Será possível disponibilizar uma URL para retry (ainda verificando) 
 
-
+Um ponto interessante que jugo ser necessário validar é o processo de arquivos e o uso de autoscaling dos pods, farei uma analise sobre esse processo com e sem autoscaling. 
 
 ![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.jpg)
 
