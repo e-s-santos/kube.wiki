@@ -22,5 +22,8 @@ Nota.: Será possível disponibilizar uma URL para retry (ainda verificando)
 
 Umas das funcionalidades que farei alguns testes será o autoscaling, pois um dos grandes motivadores do LAB foi o desejo de observar esta funcionalidade em execução. 
 
+
+O Desenho do ambiente para validar segue logo abaixo: 
+
 ![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.jpg)
 
