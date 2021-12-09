@@ -26,5 +26,5 @@ Umas das funcionalidades que farei alguns testes será o autoscaling, pois um do
 O Desenho do ambiente para validar segue logo abaixo: 
 
 
-![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.jpg)
+![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.png)
 
