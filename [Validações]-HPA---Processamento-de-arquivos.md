@@ -1,3 +1,5 @@
-### Detalhes iniciais 
+### Sem HPA
 
-Iremos fazer um comparativo do processamento de dez arquivo e seu tempo com e sem HPA.
+1. 7 Arquivos enviados a partir do front
+1. POD cron inseriu os registros em tabela 
+1. POD conecta informa o backend que deve fazer analise do(s) arquivo(s)
