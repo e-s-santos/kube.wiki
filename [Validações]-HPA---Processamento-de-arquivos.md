@@ -2,7 +2,7 @@
 
 Neste cenário será avaliado o processamento de arquivos com o POD de backend de forma unitária. Os recursos para cada pod em cpu e memoria são os seguintes: 
 
-`        resources: \n
+`        resources: 
           requests:
             memory: "200Mi"
             cpu: "40m"
