@@ -50,3 +50,4 @@ Foi referenciado no ingress e posteriormente testado no navegador.
 
 ### Leitura: 
 https://kubernetes.io/pt-br/docs/tasks/configmap-secret/_print/
+https://kubernetes.github.io/ingress-nginx/user-guide/tls/
