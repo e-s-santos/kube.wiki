@@ -28,4 +28,13 @@ Posteriormente será marcado na tabela 'arquivo' a flag para informar que o arqu
 > 1 - Arquivo sendo analisado ;
 > 2 - Analise concluída
 
+
+### Com HPA 
+
+Uma vez inserido o HPA, é possível monitorar através do comando: 
+
+`kubectl get hpa`
+
+
+
 ![.](https://github.com/e-s-santos/kube/blob/main/img/2021-12-12%2019_30_35-root%40teste_%20_opt_kube_lab.png)
