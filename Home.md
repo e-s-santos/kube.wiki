@@ -28,3 +28,6 @@ O Desenho do ambiente para validar segue logo abaixo:
 
 ![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.drawio.png)
 
+
+### Detalhe do LAB 
+|Front End | Front | 
