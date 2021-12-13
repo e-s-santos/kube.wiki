@@ -35,6 +35,17 @@ Uma vez inserido o HPA, é possível monitorar através do comando:
 
 `kubectl get hpa`
 
+### Resultado 
+
+Os testes com 14 datasets de 300kb tiveram resultados interessantes:
+ 
+1. Tempo médio sem HPA: 25 Seg
+1. Tempo médio com HPA: 24 Seg
+1. Tempo total sem HPA: 6Min24
+1. Tempo total com HPA: 4Min45
+
+Neste cenário o tempo médio está praticamente igual, com diferença de um seg para HPA, já o tempo total vem sendo bem expressivo, uma vez que podemos observar quase dois minutos de ganho quando usado a funcionalidade de HPA (Horizontal Pod AutoScaling).  
+
 
 
 ![.](https://github.com/e-s-santos/kube/blob/main/img/2021-12-12%2019_30_35-root%40teste_%20_opt_kube_lab.png)
