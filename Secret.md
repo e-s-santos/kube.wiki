@@ -43,6 +43,9 @@ lab.cert
 
 Foi referenciado no ingress e posteriormente testado no navegador. 
 
+![tls1](https://github.com/e-s-santos/kube/blob/main/img/tls1.png)
+![tls2](https://github.com/e-s-santos/kube/blob/main/img/tls2.png)
+![tls3](https://github.com/e-s-santos/kube/blob/main/img/tls3.png)
 
 
 ### Leitura: 
