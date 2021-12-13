@@ -18,5 +18,5 @@ kubectl create secret generic <nome da secret>  --from-file=./<arquivo>
 
 
 
-Leitura: 
+### Leitura: 
 https://kubernetes.io/pt-br/docs/tasks/configmap-secret/_print/
