@@ -14,7 +14,7 @@ Em ambos os casos foram usados linhas de comandos. Neste cenários se mostraram 
 
 Nota.: Há outras formas de se fazer
 
-kubectl create secret generic <nome da secret>  --from-file=./<arquivo> 
+kubectl create secret generic 'nome da secret'  --from-file=./'arquivo' 
 
 ![pass](https://github.com/e-s-santos/kube/blob/main/img/2021-12-12%2022_56_44-Email.png)
 
