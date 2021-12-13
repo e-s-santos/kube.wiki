@@ -32,5 +32,6 @@ O Desenho do ambiente para validar segue logo abaixo:
 ### Detalhe do LAB 
 |Escopo| Detalhes | 
 | --- | ---| 
-| FrontEnd | Consiste de um POD criado a partir de um container Http e código html e php incluso a ele, os códigos foram obtidos na internet e adaptados a necessidade do lab. O objetivo é simplesmente permitir que o usuário selecione um arquivo e envie a um repositório para posterior analise do modulo de backend | 
+| FrontEnd | Consiste de um POD criado a partir de um container Http e código html e php incluso a ele, os códigos foram obtidos na internet e adaptados a necessidade do lab. O objetivo é simplesmente permitir que o usuário selecione um arquivo e envie a um repositório para posterior analise do modulo de backend. 
+E entrada é por intermédio do NGINX a partir de ingress controler, é possível também fazer o acesso a partir de um endereço especifico, uma vez que existe um service que expõe um porta para uso, podendo também ser usada como alternativa (caso o ingress apresente algum tipo de falha| 
 | Conecta | Este é um cronjob kubernetes | 
