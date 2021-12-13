@@ -1,32 +1,7 @@
+### Geral 
+
+
 ### Sem HPA
-
-Neste cenário será avaliado o processamento de arquivos com o POD de backend de forma unitária. Os recursos para cada pod em cpu e memoria são os seguintes: 
-
-`        resources: 
-          requests:
-            memory: "200Mi"
-            cpu: "40m"
-          limits:
-            memory: "300Mi"
-            cpu: "100m"
-`
-
-1. 7 Arquivos enviados a partir do front
-1. de tempos em tempos o POD cron irá informar para o backend os arquivos à serem analisados
-1. Este por sua vez, fará o controle e analisará um arquivo de cada vez. 
-
-Para o backend o controle é feito da seguinte forma: 
-
-Uma vez que é informado que há um arquivo à ser analisado, ele verifica a tabela proc e identifica se pode analisar o arquivo, a seguir o status e seus significados. 
-
-> 0 - O POD / Container está analisando um arquivo ;
-> 1 - O POD / Container está disponível para analisar um arquivo;
-
-Posteriormente será marcado na tabela 'arquivo' a flag para informar que o arquivo está sendo analisado, e ao termino que o processamento acabou. A seguir os status e seus significados: 
-
-> 0 - Arquivo ainda não foi analisado ;
-> 1 - Arquivo sendo analisado ;
-> 2 - Analise concluída
 
 
 ### Com HPA 
