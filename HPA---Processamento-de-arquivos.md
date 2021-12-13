@@ -46,4 +46,8 @@ Os testes com 14 datasets de 300kb tiveram resultados interessantes:
 
 Neste cenário o tempo médio está praticamente igual, com diferença de um seg para HPA, já o tempo total vem sendo bem expressivo, uma vez que podemos observar quase dois minutos de ganho quando usado a funcionalidade de HPA (Horizontal Pod AutoScaling).  
 
+Na imagem a seguir observamos dois grupos de colunas: 
+1. O primeiro grupo a esquerda veremos as datas do mesmo modo que foram tirados do banco de dados 
+2. O segundo grupo a direita, observamos as datas ordenadas, para que saibamos quem iniciou primeiro e quem finalizou por último, desta forma, calculando o período decorrido corretamente. 
+
 ![resultado](https://github.com/e-s-santos/kube/blob/main/img/resultado.PNG)
