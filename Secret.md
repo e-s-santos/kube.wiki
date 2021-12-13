@@ -26,5 +26,24 @@ kubectl create secret generic 'nome da secret'  --from-file=./'arquivo'
 3. Referencia no YAML 
 4. Publica o Ingress
 
+o certificado inicialmente foi gerado com o mkcert, um projeto disponível aqui no github, posteriormente foi feito uso de um outro teste com openssl, outro exemplo disponível também aqui no github.
+
+A execução de linha de comando para criar a secret : 
+
+`
+echo $HOST; echo $KEY_FILE; echo $CERT_FILE
+lab.com.br.teste
+lab_key.cert
+lab.cert
+`
+
+`openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ${KEY_FILE} -out ${CERT_FILE} -subj "/CN=${HOST}/O=${HOST}"`
+
+`kubectl create secret tls 'nome' --cert 'arquivo cert' --key 'arquivo key' `
+
+Foi referenciado no ingress e posteriormente testado no navegador. 
+
+
+
 ### Leitura: 
 https://kubernetes.io/pt-br/docs/tasks/configmap-secret/_print/
