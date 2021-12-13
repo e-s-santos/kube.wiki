@@ -10,6 +10,7 @@ Neste Lab, será feito alguns testes com objetivo de aprendizado em kubernetes e
 * Volumes (especificamente Hostpath, PV e PVC não será observado dado que é um teste em on-premisse em VM) 
 * HPA - Horizontal Pod Autoscaling: este último observando métricas quando auto escalado. 
 * Secret - armazenamento de senha e TLS
+
 Como processo de usuário de "negócio", veremos o seguinte fluxo: 
 
 > o Usuário deseja fazer a regressão logística de um ou mais dataset, deste modo: 
