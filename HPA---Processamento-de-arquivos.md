@@ -44,7 +44,9 @@ Os testes com 14 datasets de 300kb tiveram resultados interessantes:
 1. Tempo total sem HPA: 6Min24
 1. Tempo total com HPA: 4Min45
 
-Neste cenário o tempo médio está praticamente igual, com diferença de um seg para HPA, já o tempo total vem sendo bem expressivo, uma vez que podemos observar quase dois minutos de ganho quando usado a funcionalidade de HPA (Horizontal Pod AutoScaling).  
+Neste cenário o tempo médio está praticamente igual, com diferença de um seg para HPA, já o tempo total vem sendo bem expressivo, uma vez que podemos observar quase dois minutos de ganho quando usado a funcionalidade de HPA (Horizontal Pod AutoScaling).  A seguir iremos ver o histórico dos dados obtidos pelo HPA a partir do metric-server no minkube, além disso, o processamento e memoria de cada POD.
+
+![hist](https://github.com/e-s-santos/kube/blob/main/img/chpa_hist_proc.PNG)
 
 Na imagem a seguir observamos dois grupos de colunas: 
 1. O primeiro grupo a esquerda veremos as datas do mesmo modo que foram tirados do banco de dados 
