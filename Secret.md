@@ -1,0 +1,22 @@
+### Detalhes Lab 
+
+Os tipos de secret testadas foram
+
+1. TLS 
+2. Password - (Opaque)
+
+Em ambos os casos foram usados linhas de comandos. Neste cenários se mostraram melhor dado que por arquivo, notei que o kubernetes não faz o enconding necessário para o funcionamento. 
+
+### Para Password
+
+1. Cria arquivo
+2. Executa a linha de comando
+
+Nota.: Há outras formas de se fazer
+
+kubectl create secret generic <nome da secret>  --from-file=./<arquivo> 
+
+
+
+Leitura: 
+https://kubernetes.io/pt-br/docs/tasks/configmap-secret/_print/
