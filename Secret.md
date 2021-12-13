@@ -5,7 +5,7 @@ Os tipos de secret testadas foram
 1. TLS 
 2. Password - (Opaque)
 
-Em ambos os casos foram usados linhas de comandos. Neste cenários se mostraram melhor dado que por arquivo, notei que o kubernetes não faz o enconding necessário para o funcionamento. 
+Em ambos os casos foram usados linhas de comandos. Neste cenários se mostraram melhor dado que por arquivo yaml, notei que o kubernetes não faz o enconding necessário para o funcionamento, sendo necessário o imput antes de realizar o apply (kubectl apply -f <yaml>) 
 
 ### Para Password
 
