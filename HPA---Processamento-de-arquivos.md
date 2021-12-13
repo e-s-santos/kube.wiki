@@ -50,4 +50,4 @@ Na imagem a seguir observamos dois grupos de colunas:
 1. O primeiro grupo a esquerda veremos as datas do mesmo modo que foram tirados do banco de dados 
 2. O segundo grupo a direita, observamos as datas ordenadas, para que saibamos quem iniciou primeiro e quem finalizou por último, desta forma, calculando o período decorrido corretamente. 
 
-![resultado](https://github.com/e-s-santos/kube/blob/main/img/resultado.PNG)
+![resultado](https://github.com/e-s-santos/kube/blob/main/img/resultado1.PNG)
