@@ -30,5 +30,7 @@ O Desenho do ambiente para validar segue logo abaixo:
 
 
 ### Detalhe do LAB 
-|Front End | Front | 
+|Escopo| Detalhes | 
 | --- | ---| 
+| FrontEnd | Consiste de um POD criado a partir de um container Http e código html e php incluso a ele, os códigos foram obtidos na internet e adaptados a necessidade do lab. O objetivo é simplesmente permitir que o usuário selecione um arquivo e envie a um repositório para posterior analise do modulo de backend | 
+| Conecta | Este é um cronjob kubernetes | 
