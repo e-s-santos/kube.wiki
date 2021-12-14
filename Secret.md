@@ -31,10 +31,10 @@ o certificado inicialmente foi gerado com o mkcert, um projeto disponível aqui 
 A execução de linha de comando para criar a secret : 
 
 
-echo $HOST; echo $KEY_FILE; echo $CERT_FILE </ br>
-lab.com.br.teste</ br>
-lab_key.cert</ br>
-lab.cert</ br>
+        echo $HOST; echo $KEY_FILE; echo $CERT_FILE </ br>
+        lab.com.br.teste </ br>
+        lab_key.cert </ br>
+        lab.cert </ br>
 
 
 `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ${KEY_FILE} -out ${CERT_FILE} -subj "/CN=${HOST}/O=${HOST}"`
