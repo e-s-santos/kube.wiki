@@ -2,13 +2,13 @@
 
 Neste cenário será avaliado o processamento de arquivos com o POD de backend de forma unitária e múltipla. Os recursos para cada pod em cpu e memoria estão definidos da seguinte forma: 
 
-`        resources: 
-          requests:
-            memory: "200Mi"
-            cpu: "40m"
-          limits:
-            memory: "300Mi"
-            cpu: "100m"
+`        resources:</ br> 
+          requests:</ br>
+            memory: "200Mi"</ br>
+            cpu: "40m"</ br>
+          limits:</ br>
+            memory: "300Mi"</ br>
+            cpu: "100m"</ br>
 `
 
 1. 7 Arquivos enviados a partir do front
