@@ -97,34 +97,34 @@ As demais configurações que criarão PODs são os cronjobs, a construção seg
 
 <strong> ConfigMap </strong> 
 
-Para o caso de necessidade de informar valores externos para que sejam usados nos PODs são os configs maps, no exemplo do lab foi muito usado para informar dados de conexão que o código precisava. No exemplo a seguir obervamos a construção da variáveis 
+Para o caso de necessidade de declarar variáveis e seus valores para que sejam usados nos containers, a forma viável é por meio de configs maps, no exemplo do lab foi muito usado para informar dados de conexão com o banco de dados e que eram exigidos pelo código. A seguir obervaremos a construção desse config map: 
 
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: confimapbackend
-data:
-  db_user: root
-  db_pass: passwordRoot
-  db: mimosa
+	apiVersion: v1              # Versão da API 
+	kind: ConfigMap             # Declarando ser configMap
+	metadata:                   
+	  name: confimapbackend     
+	data:                       # A partir deste ponto, é declarado as variáveis e seus valores
+	  db_user: root             
+	  db_pass: passwordRoot     
+	  db: mimosa                
 
-e neste exemplo como foi referenciado no Deployment do backend: 
+A seguir observamos como um configMap é referenciado em um deployments, para um melhor entendimento, veja o código completo de backend 
 
         envFrom:
           - configMapRef:
-              name: confimapbackend
-
-No ambiente lab, também foi construido um config map global (link), e faremos uso do valor especifico dele também: 
+              name: confimapbackend #informa qual configMap o Pod deve usar 
+ 
+Quando se pretende apenas um valor, é possível referenciar e configMap e declara a chave que será usada. Vejamos a seguir um exemplo: 
 
       env: 
 	[…] 
           - name: pass
             valueFrom:
               secretKeyRef:
-                name: db-user-pass
-                key: pass
+                name: db-user-pass # O configMap 
+                key: pass          # A chave 
 
-Na forma acima, a chave key e á  variável especifica que se deseja fazer uso. Tanto os Deployments como os cronjob que precisaram usar essas variáveis, foram utilizados. 
+É possível notar essas referencias tanto nas parametrizações de deployments como em cronjob para este Lab. 
 
 
 <strong> Volumes </strong>
