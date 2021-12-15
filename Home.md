@@ -171,7 +171,7 @@ spec:
       nodePort: 30008
 
 
-Secrets 
+<strong> Secrets </strong>  
 
 As secrets tem algumas funcionalidades, dentre elas, armazenamento de senha e armazenamentos das chaves de certificados para comunicação TLS. Neste lab foram usados ambos modelos citados. 
 
