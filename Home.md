@@ -73,7 +73,7 @@ A seguir, parte do código de um deployment sendo declarado (para visualizar o c
 			image: essantos70/emsantos70:back_v2       # informando qual imagem usará para criar os containers 
 
 
-Veremos essas configurações para os modulos de front e backend e banco de dados. 
+Os modulos que serão disponibilizados a partir de um deployment são: Backend, FrontEnd e Mysql 
 
 <strong> CronJob </strong>
 
