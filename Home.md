@@ -46,31 +46,31 @@ O Desenho do ambiente para validar segue logo abaixo:
 Rascunho 
 ### Alguns detalhes sobre a construção do ambiente
 
-Vamos detalhar sobre a evolução do ambiente do lab. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um register, um exemplo é o docker hub, sendo este o local onde está armazenado a imagem do mysql 
+A partir daqui descreveremos um pouco sobre o ambiente e como foi a construção. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um register, um exemplo é o docker hub, sendo este o local onde está armazenado a imagem do mysql 
 
 Podemos ver o exemplo do backend, tanto do Dockerfile para construção da imagem (inserir link), como da imagem (print). 
 
 <strong> Deployment </strong> 
 
-Para criar um POD com um ou mais container (usando as imagens criadas ou baixadas), é possível faze-lo individualmente, no entanto, neste lab será criado a partir de um deployment. Importante observar que quando criado um deployment um replicaset será criado, este por sua vez garantirá que o pod esteja sempre em execução, e para o caso de falhas, serão feitos tentativas de novas execuções com novos PODs.
+Para criar um POD com um ou mais container (usando as imagens criadas ou baixadas), é possível faze-lo individualmente, no entanto, neste lab será criado a partir de um deployment. Importante observar que, quando criado um deployment, um replicaset será criado, este por sua vez garantirá que o pod esteja sempre em execução, e no caso de uma 'queda' de um POD por qualquer motivo =, este será responsável por criar um novo e deixa-lo em execução. 
 
-Nete exemplo podemos ver parte do código de deployment e a referencia de qual imagem será utilizada, bem como declaração do nome do pod. 
+A seguir, parte do código de um deployment sendo declarado (para visualizar o código completo consulte o Code) : 
 
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: backend
-spec:
-  replicas: 1
-  template:
-    metadata:
-      name: backend
-      labels:
-        app: backend
-    spec:
-      containers:
-      - name: backend
-        image: essantos70/emsantos70:back_v2
+	apiVersion: apps/v1                                # Declarando a versão da API 
+	kind: Deployment                                   # Informando que é um deployment 
+	metadata:                                          
+	  name: backend                                    # Nome do Deployment 
+	spec:                                              
+	  replicas: 1                                      # Para o replicat set, é informado a quantidade pod que serão criados e estarão ativos como padrão
+	  template:                                        
+		metadata:                                      
+		  name: backend                                
+		  labels:                                      
+			app: backend                               
+		spec:                                          
+		  containers:                                  
+		  - name: backend                              # declarando o nome do pod 
+			image: essantos70/emsantos70:back_v2       # informando qual imagem usará para criar os containers 
 
 
 Veremos essas configurações para os modulos de front e backend e banco de dados. 
