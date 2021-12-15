@@ -38,3 +38,152 @@ O Desenho do ambiente para validar segue logo abaixo:
 | Cron | <div align="justify">Este é mais um cronjob que executará de tempos em tempos. O modulo ficará procurando arquivos em base, que ainda não processados, enviando aqueles que encontra para o Backend. Ele executará independente de haver arquivos pendentes de análise, dessa forma, garantindo que caso algum novo seja recepcionado, este seja analisado.  </div>| 
 | Backend | <div align="justify"> <p> O Backend é responsável por recepciona os datasets que precisam ser analisados e treinados, entregando um modelo final de regressão logística múltipla. O código é simples, feito somente para gerar processamento para validações gerais de HPA e retorno ao usuário das variáveis consideradas importantes para um modelo (treino). </p> <p>Ele expõe uma API que ficará aguardando requisições do Cron, informando que há arquivos pendentes para serem processados. O tratamento será de um arquivo por vez e o output será gravado em arquivo num ponto de montagem (volume), bem como o controle de arquivos processados feito em banco de dados. </p> <p> <strong> Nota: </strong>  além do Cron, o usuário poderá enviar a partir do postman, requisições para que determinado arquivo seja analisado, uma vez que o ‘service’ configurado expõe um meio de comunicação acessível ao usuário</p> </div>  |
 | Banco de dados| Banco de dados mysql para armazenar os dados dos testes|
+
+
+
+
+
+Falaremos da construção do ambiente
+
+Vamos detalhar sobre a evolução do ambiente do lab. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um register, um exemplo é o docker hub, sendo este o local onde está armazenado a imagem do mysql 
+
+Podemos ver o exemplo do backend, tanto do Dockerfile para construção da imagem (inserir link), como da imagem (print). 
+
+Deployment 
+
+Para criar um POD com um ou mais container (usando as imagens criadas ou baixadas), é possível faze-lo individualmente, no entanto, neste lab será criado a partir de um deployment. Importante observar que quando criado um deployment um replicaset será criado, este por sua vez garantirá que o pod esteja sempre em execução, e para o caso de falhas, serão feitos tentativas de novas execuções com novos PODs.
+
+Nete exemplo podemos ver parte do código de deployment e a referencia de qual imagem será utilizada, bem como declaração do nome do pod. 
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  template:
+    metadata:
+      name: backend
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: essantos70/emsantos70:back_v2
+
+
+Veremos essas configurações para os modulos de front e backend e banco de dados. 
+
+CronJob 
+
+As demais configurações que criarão PODs são os cronjobs, a construção segue o template para esta funcionalidade, ainda sim chamando as imagens que serão necessárias para o container dentro do POD, modulos no lab são Conectar e Cron: 
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: conecta
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: conecta
+            image: essantos70/emsantos70:v1_conecta
+
+
+ConfigMap 
+
+Para o caso de necessidade de informar valores externos para que sejam usados nos PODs são os configs maps, no exemplo do lab foi muito usado para informar dados de conexão que o código precisava. No exemplo a seguir obervamos a construção da variáveis 
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: confimapbackend
+data:
+  db_user: root
+  db_pass: passwordRoot
+  db: mimosa
+
+e neste exemplo como foi referenciado no Deployment do backend: 
+
+        envFrom:
+          - configMapRef:
+              name: confimapbackend
+
+No ambiente lab, também foi construido um config map global (link), e faremos uso do valor especifico dele também: 
+
+      env: 
+	[…] 
+          - name: pass
+            valueFrom:
+              secretKeyRef:
+                name: db-user-pass
+                key: pass
+
+Na forma acima, a chave key e á  variável especifica que se deseja fazer uso. Tanto os Deployments como os cronjob que precisaram usar essas variáveis, foram utilizados. 
+
+
+Volumes
+
+Existe alguns tipos de volumes, tanto aqueles que podem ser usados no próprio host (como é o caso aqui), como os PV e PVC que podem ser feitos uso na nuvem – maiores detalhes consulte a documentação. 
+No caso de criação de volumes, usaremos o hostPath, no Deployment referenciamos o diretório no Host que será montado dentro do POD
+
+      volumes:
+      - name: dataset
+        hostPath:
+          path: /dataset/
+          type: DirectoryOrCreate
+
+Posteriormente informamos, onde no pode, será montado 
+
+      - name: backend
+        image: essantos70/emsantos70:back_v2
+[...]
+        volumeMounts:
+          - mountPath: /dataset/
+            name: dataset
+
+Com isso, o diretório /dataset na VM, será montado em /dataset dentro do POD, todos os exemplos neste lab seguirá esse modelo . 
+
+
+Services
+
+Estas configurações basicamente deixa um POD acessível para outro POD e / ou para o mundo externo. Foram usado algumas parametrizações como : ClusterIP, NodeIP e Loadbalance. 
+
+As configurações seguem de forma semelhante, exceto  por uma particularidade ou outra devido à abrangência e tags necessárias. 
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: backservice
+spec:
+  type: NodePort
+  selector:
+    app: backend
+  ports:
+    - port: 7777
+      targetPort: 7777
+      nodePort: 30008
+
+
+Secrets 
+
+As secrets tem algumas funcionalidades, dentre elas, armazenamento de senha e armazenamentos das chaves de certificados para comunicação TLS. Neste lab foram usados ambos modelos citados. 
+
+Note que, existe uma pagina neste wiki para dar mais detalhes tanto em uso com ingress como a passagem de senha para um pod. 
+
+A recuperação da senha a partir de um secret é feito da mesma forma que recuperando o valor de um configMap, basta referenciar do mesmo modo que feito com configMap: 
+
+            valueFrom:
+              secretKeyRef:
+                name: db-user-pass
+                key: pass 
+
+
+HPA 
+
+Esta parametização permite escalar PODs horizontamente dependendo de como está sendo o uso dos recursos. 
+ 
