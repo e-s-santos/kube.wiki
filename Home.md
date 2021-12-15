@@ -132,7 +132,8 @@ Quando se pretende apenas um valor, é possível referenciar e configMap e decla
 Existe alguns tipos de volumes, tanto aqueles que podem ser usados no próprio host (como é o caso aqui), como os PV e PVC que podem ser configurados e utilizados com provedores Cloud – maiores detalhes consulte a documentação. Basicamente, deixa um diretório / volume externo disponível dentro do container, assim, arquivos e outros podem ser salvos foram deles (mount point) 
 
 No caso de criação de volumes, usaremos o hostPath no Deployment referenciamos um diretório que consta na VM e disponibilizando dentro do container. 
-A seguir, informo que o volume que será utilizado é o diretório /dataset/ 
+A seguir, informo que o volume que será utilizado é o diretório /dataset/:
+
       volumes:
       - name: dataset
         hostPath:
@@ -143,7 +144,7 @@ Posteriormente informamos, onde no pode, será disponibilizado:
 
       - name: backend
         image: essantos70/emsantos70:back_v2
-[...]
+        [...]
         volumeMounts:
           - mountPath: /dataset/
             name: dataset
