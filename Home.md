@@ -79,20 +79,20 @@ Os modulos que serão disponibilizados a partir de um deployment são: Backend, 
 
 As demais configurações que criarão PODs são os cronjobs, a construção segue o template para esta funcionalidade, ainda sim chamando as imagens que serão necessárias para o container dentro do POD, modulos no lab são Conectar e Cron: 
 
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: conecta
-spec:
-  schedule: "*/1 * * * *"
-  concurrencyPolicy: Forbid
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-          - name: conecta
-            image: essantos70/emsantos70:v1_conecta
+	apiVersion: batch/v1                                # Informando a versão da API
+	kind: CronJob                                       # Informando que está sendo criado um cronjob
+	metadata:                                           
+	  name: conecta                                     
+	spec:                                               
+	  schedule: "*/1 * * * *"                           # Declara os momentos que o POD fará a execução (neste caso é a cada um minuto) 
+	  concurrencyPolicy: Forbid                         # Declara a política de concorrencia caso haja um POD em execução
+	  jobTemplate:                                      
+		spec:                                           
+		  template:                                     
+			spec:                                       
+			  containers:                               
+			  - name: conecta                           # Declara o nome do POD que será criado a partir do CronJob 
+				image: essantos70/emsantos70:v1_conecta # Declara a imagem usada para criar o container usado no POD 
 
 
 <strong> ConfigMap </strong> 
