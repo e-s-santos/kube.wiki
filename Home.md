@@ -43,13 +43,14 @@ O Desenho do ambiente para validar segue logo abaixo:
 
 
 
+Rascunho 
 ### Alguns detalhes sobre a construção do ambiente
 
 Vamos detalhar sobre a evolução do ambiente do lab. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um register, um exemplo é o docker hub, sendo este o local onde está armazenado a imagem do mysql 
 
 Podemos ver o exemplo do backend, tanto do Dockerfile para construção da imagem (inserir link), como da imagem (print). 
 
-Deployment 
+<strong> Deployment </strong> 
 
 Para criar um POD com um ou mais container (usando as imagens criadas ou baixadas), é possível faze-lo individualmente, no entanto, neste lab será criado a partir de um deployment. Importante observar que quando criado um deployment um replicaset será criado, este por sua vez garantirá que o pod esteja sempre em execução, e para o caso de falhas, serão feitos tentativas de novas execuções com novos PODs.
 
@@ -74,7 +75,7 @@ spec:
 
 Veremos essas configurações para os modulos de front e backend e banco de dados. 
 
-CronJob 
+<strong> CronJob </strong>
 
 As demais configurações que criarão PODs são os cronjobs, a construção segue o template para esta funcionalidade, ainda sim chamando as imagens que serão necessárias para o container dentro do POD, modulos no lab são Conectar e Cron: 
 
@@ -94,7 +95,7 @@ spec:
             image: essantos70/emsantos70:v1_conecta
 
 
-ConfigMap 
+<strong> ConfigMap </strong> 
 
 Para o caso de necessidade de informar valores externos para que sejam usados nos PODs são os configs maps, no exemplo do lab foi muito usado para informar dados de conexão que o código precisava. No exemplo a seguir obervamos a construção da variáveis 
 
@@ -126,7 +127,7 @@ No ambiente lab, também foi construido um config map global (link), e faremos u
 Na forma acima, a chave key e á  variável especifica que se deseja fazer uso. Tanto os Deployments como os cronjob que precisaram usar essas variáveis, foram utilizados. 
 
 
-Volumes
+<strong> Volumes </strong>
 
 Existe alguns tipos de volumes, tanto aqueles que podem ser usados no próprio host (como é o caso aqui), como os PV e PVC que podem ser feitos uso na nuvem – maiores detalhes consulte a documentação. 
 No caso de criação de volumes, usaremos o hostPath, no Deployment referenciamos o diretório no Host que será montado dentro do POD
@@ -149,7 +150,7 @@ Posteriormente informamos, onde no pode, será montado
 Com isso, o diretório /dataset na VM, será montado em /dataset dentro do POD, todos os exemplos neste lab seguirá esse modelo . 
 
 
-Services
+<strong> Services </strong>
 
 Estas configurações basicamente deixa um POD acessível para outro POD e / ou para o mundo externo. Foram usado algumas parametrizações como : ClusterIP, NodeIP e Loadbalance. 
 
@@ -183,7 +184,7 @@ A recuperação da senha a partir de um secret é feito da mesma forma que recup
                 key: pass 
 
 
-HPA 
+<strong> HPA </strong>
 
 Esta parametização permite escalar PODs horizontamente dependendo de como está sendo o uso dos recursos. 
  
