@@ -43,7 +43,7 @@ O Desenho do ambiente para validar segue logo abaixo:
 
 
 
-Falaremos da construção do ambiente
+### Alguns detalhes sobre a construção do ambiente
 
 Vamos detalhar sobre a evolução do ambiente do lab. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um register, um exemplo é o docker hub, sendo este o local onde está armazenado a imagem do mysql 
 
