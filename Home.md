@@ -23,8 +23,7 @@ Como processo de usuário de "negócio", veremos o seguinte fluxo:
 
 Umas das funcionalidades que farei alguns testes será o autoscaling, pois um dos grandes motivadores do LAB foi o desejo de observar esta funcionalidade em execução. 
 
-O Desenho do ambiente para validar segue logo abaixo: 
-
+A seguir, e possível visualizar o desenho final do laboratório: 
 
 ![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.drawio.png)
 
