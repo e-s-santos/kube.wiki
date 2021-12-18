@@ -2,12 +2,12 @@
 
 | Lab - Requisitos| 
 |----------------|
-|Sistema operacional : Ubuntun Server 20.4.3|
+|Sistema operacional : Ubuntun Server 20.4.3 Nota: Utilizado neste Lab|
 |2GB RAM|
 |2Core+ de CPU|
 
 
-### Kubernetes 
+<strong>  Kubernetes  </strong> 
 
 1. Baixando 
 
@@ -17,11 +17,11 @@
 
 `sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl`
 
-3. Validando se foi com sucesso
+3. Validando
 
 `kubectl version --client`
 
-### Minikube 
+<strong>  Minikube </strong> 
 
 * 2 CPU para a VM 
 * 2 GB para a VM 
@@ -38,17 +38,14 @@ Instalando o minikube, os comandos foram coletados diretamente do site do Kubern
 
  `yes | apt install conntrack docker docker-compose`
 
-4. Demais instalados mais que possívelmente não foi utilizado nos testes
 
- `apt install virtualbox docker` 
-
-### Iniciando o Minikube
+<strong>  Iniciando o Minikube </strong> 
 
 Iniciando o minkube: 
 
 `minikube start --driver=none`
 
-### Subindo PODs e outras configurações. 
+<strong>  Subindo PODs e outras configurações.  </strong> 
 
 Arquivo yaml testado consta no repositório. 
 
@@ -60,11 +57,11 @@ Arquivo yaml testado consta no repositório.
 
 `kubectl get ingress`
 
-## Referencias 
+<strong> Referências e leituras </restrong>  
 > *  _https://github.com/docker/machine_
 > *  _https://github.com/manusa/actions-setup-minikube/issues/7_
 > *  _https://minikube.sigs.k8s.io/docs/drivers/none/_
-> *  _https://kubernetes.io/ (main read)
+> *  _https://kubernetes.io/ 
 > *  _https://www.treinaweb.com.br/painel/cursos/kubernetes-fundamentos/_ 
 > *  _https://www.alura.com.br/_
 > *  _https://github.com/kubernetes/_
