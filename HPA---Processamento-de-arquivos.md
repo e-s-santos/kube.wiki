@@ -11,22 +11,19 @@ Neste cenário será avaliado o processamento de arquivos com o POD de backend d
             cpu: "100m"
 
 
-1. 7 Arquivos enviados a partir do front
-1. de tempos em tempos o POD cron irá informar para o backend os arquivos à serem analisados
-1. Este por sua vez, fará o controle e analisará um arquivo de cada vez. 
 
 Para o backend o controle é feito da seguinte forma: 
 
 Uma vez que é informado que há um arquivo à ser analisado, ele verifica a tabela proc e identifica se pode analisar o arquivo, a seguir o status e seus significados. 
 
-> 0 - O POD / Container está analisando um arquivo ;
-> 1 - O POD / Container está disponível para analisar um arquivo;
+        > 0 - O POD / Container está analisando um arquivo ;
+        > 1 - O POD / Container está disponível para analisar um arquivo;
 
 Posteriormente será marcado na tabela 'arquivo' a flag para informar que o arquivo está sendo analisado, e ao termino que o processamento acabou. A seguir os status e seus significados: 
 
-> 0 - Arquivo ainda não foi analisado ;
-> 1 - Arquivo sendo analisado ;
-> 2 - Analise concluída
+        > 0 - Arquivo ainda não foi analisado ;
+        > 1 - Arquivo sendo analisado ;
+        > 2 - Analise concluída
 
 
 
@@ -36,7 +33,7 @@ O processamento foi como esperado e definido em código e configurações (vide 
 
 ### Com HPA 
 
-Uma vez inserido o HPA, é possível monitorar através do comando: 
+Uma vez inserido o HPA, é possível monitorar a evolução do monitoramento desta funcionalidade através dos seguintes comandos: 
 
 `kubectl get hpa`
 
