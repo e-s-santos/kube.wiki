@@ -39,16 +39,14 @@ A seguir, é possível visualizar o desenho final do laboratório:
 
 
 
-Rascunho 
+
 ### Alguns detalhes sobre a construção do ambiente
 
-A partir daqui descreveremos um pouco sobre o ambiente e como foi a construção. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um register, um exemplo é o docker hub, sendo este o local onde está armazenado a imagem do mysql 
-
-Podemos ver o exemplo do backend, tanto do Dockerfile para construção da imagem (inserir link), como da imagem (print). 
+A partir daqui descreveremos um pouco sobre o ambiente e como foi a construção. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um registry (como é o caso de mysql).  
 
 <strong> Deployment </strong> 
 
-Para criar um POD com um ou mais container (usando as imagens criadas ou baixadas), é possível faze-lo individualmente, no entanto, neste lab será criado a partir de um deployment. Importante observar que, quando criado um deployment, um replicaset será criado, este por sua vez garantirá que o pod esteja sempre em execução, e no caso de uma 'queda' de um POD por qualquer motivo =, este será responsável por criar um novo e deixa-lo em execução. 
+Para criar um POD com um ou mais container (usando as imagens criadas ou baixadas) é possível faze-lo individualmente, no entanto, neste lab será criado a partir de um deployment. Importante observar que, quando criado um deployment um replicaset será criado, este por sua vez garantirá que o pod esteja sempre em execução, e no caso de uma 'queda' de um POD por qualquer motivo, o replicaset será responsável por criar um novo e deixa-lo em execução. 
 
 A seguir, parte do código de um deployment sendo declarado (para visualizar o código completo consulte o Code) : 
 
@@ -73,7 +71,7 @@ Os modulos que serão disponibilizados a partir de um deployment são: Backend, 
 
 <strong> CronJob </strong>
 
-As demais configurações que criarão PODs são os cronjobs, a construção segue o template para esta funcionalidade, ainda sim chamando as imagens que serão necessárias para o container dentro do POD, modulos no lab são Conectar e Cron: 
+As demais configurações que criarão PODs são os cronjobs, a construção segue o template para esta funcionalidade, ainda sim chamando as imagens que serão necessárias para o container dentro do POD (modulos no lab são Conectar e Cron): 
 
 	apiVersion: batch/v1                                # Informando a versão da API
 	kind: CronJob                                       # Informando que está sendo criado um cronjob
@@ -93,7 +91,7 @@ As demais configurações que criarão PODs são os cronjobs, a construção seg
 
 <strong> ConfigMap </strong> 
 
-Para o caso de necessidade de declarar variáveis e seus valores para que sejam usados nos containers, a forma viável é por meio de configs maps, no exemplo do lab foi muito usado para informar dados de conexão com o banco de dados e que eram exigidos pelo código. A seguir obervaremos a construção desse config map: 
+Para o caso de necessidade de declarar variáveis e seus valores para que sejam usados nos containers, a forma viável é por meio de configs maps>. No lab foi muito utilizado para informar dados de conexão com o banco de dados para os PODs que necessitavam dessa informação. A seguir observaremos a construção desse config map: 
 
 	apiVersion: v1              # Versão da API 
 	kind: ConfigMap             # Declarando ser configMap
@@ -104,14 +102,13 @@ Para o caso de necessidade de declarar variáveis e seus valores para que sejam 
 	  db_pass: passwordRoot     
 	  db: mimosa                
 
-A seguir observamos como um configMap é referenciado em um deployments, para um melhor entendimento, veja o código completo de backend 
+Um pouco mais a frente, observaremos como um configMap é referenciado em um deployments (para um melhor entendimento, veja o código completo de backend):  
 
         envFrom:
           - configMapRef:
               name: confimapbackend #informa qual configMap o Pod deve usar 
  
-Quando se pretende apenas um valor, é possível referenciar e configMap e declara a chave que será usada. Vejamos a seguir um exemplo: 
-
+Quando se pretende fazer uso de apenas um valor do configMap, será possível por meio das declarações a seguir:
       env: 
 	[…] 
           - name: pass
@@ -120,8 +117,7 @@ Quando se pretende apenas um valor, é possível referenciar e configMap e decla
                 name: db-user-pass # O configMap 
                 key: pass          # A chave 
 
-É possível notar essas referencias tanto nas parametrizações de deployments como em cronjob para este Lab. 
-
+Neste lab, as ConfigMap foram utilizadas tanto em CronJob e Deployments: 
 
 <strong> Volumes </strong>
 
