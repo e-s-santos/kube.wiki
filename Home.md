@@ -253,4 +253,7 @@ Para monitorar o comportamento do HPA, basta realizar o get pelo ctl:
 		backend-6cf4645d58-bhsdz        1/1     Running     1 (3h44m ago)   5d14h
 		backend-6cf4645d58-dwmm5        1/1     Running     0               44s
 
-Nesta página <a href="https://github.com/e-s-santos/kube/wiki/HPA---Processamento-de-arquivos"> validação </a>, foi realizado um teste para avaliar o uso de um HPA.
+Veja a validação do HPA<a href="https://github.com/e-s-santos/kube/wiki/HPA---Processamento-de-arquivos"> nesta página </a>, 
+
+<strong>Video do lab em funcionamento</strong> 
+https://github.com/e-s-santos/kube/blob/main/envLab.rar
