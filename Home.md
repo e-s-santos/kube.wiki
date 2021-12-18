@@ -1,14 +1,14 @@
 ## Resumo 
 
-Neste Lab, com o objetivo de aprendizado, faremos alguns testes de algumas funcionalidades kubernetes. Um pequeno ambiente será construído permitindo testar e entender algumas das funcionalidades, tais como: 
+Com o objetivo de conhecer algumas das funcionalidades do kubernetes, um laboratório foi montado em uma VM. Um pequeno ambiente será construído permitindo assim, interagir com essa ferramenta, a seguir é possível ver quais funcionalidades serão exploradas 
 
 * Deployments > ReplicaSet > Pods 
 * ConfigMap 
 * CronJob 
-* Services : ClusterIP, NodeIP e LoadBalance* (este último ainda verificando com mais detalhes) 
-* Ingress (de forma básica)
-* Volumes (especificamente Hostpath, PV e PVC não será observado dado que é um teste em on-premisse em VM) 
-* HPA - Horizontal Pod Autoscaling: este último observando métricas quando auto escalado. 
+* Services : ClusterIP, NodeIP e LoadBalance*  (pequenos detalhes)  
+* Ingress (básico)
+* Volumes (especificamente Hostpath, PV e PVC não será observado dado que é um teste em uma VM local) 
+* HPA - Horizontal Pod Autoscaling. 
 * Secret - armazenamento de senha e TLS
 
 Nota: Todo o material foi avaliado a partir de treinamentos, e em consultas na internet.
@@ -22,7 +22,6 @@ Como processo de usuário de "negócio", veremos o seguinte fluxo:
 4. backend fará a analise e entregará o resultado 
 
 Umas das funcionalidades que farei alguns testes será o autoscaling, pois um dos grandes motivadores do LAB foi o desejo de observar esta funcionalidade em execução. 
-
 
 O Desenho do ambiente para validar segue logo abaixo: 
 
