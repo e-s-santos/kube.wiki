@@ -9,7 +9,7 @@ Em ambos os casos, as configurações foram aplicadas por linhas de comandos, de
 
 ### Para Password
 
-1. Cria arquivo
+1. Cria arquivo com a senha
 2. Executa a linha de comando
 
 Nota.: Consulte as documentações para mais detalhes. 
