@@ -1,6 +1,6 @@
 ## Resumo 
 
-Neste Lab, com o objetivo de aprendizado faremos alguns testes de algumas funcionalidades kubernetes, um pequeno ambiente será construído permitindo testar e entender algumas das funcionalidades, tais como: 
+Neste Lab, com o objetivo de aprendizado, faremos alguns testes de algumas funcionalidades kubernetes. Um pequeno ambiente será construído permitindo testar e entender algumas das funcionalidades, tais como: 
 
 * Deployments > ReplicaSet > Pods 
 * ConfigMap 
@@ -11,7 +11,7 @@ Neste Lab, com o objetivo de aprendizado faremos alguns testes de algumas funcio
 * HPA - Horizontal Pod Autoscaling: este último observando métricas quando auto escalado. 
 * Secret - armazenamento de senha e TLS
 
-Todo o material foi avaliado a partir de treinamentos, e em consultas na internet.
+Nota: Todo o material foi avaliado a partir de treinamentos, e em consultas na internet.
 
 Como processo de usuário de "negócio", veremos o seguinte fluxo: 
 
