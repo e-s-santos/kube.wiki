@@ -229,40 +229,40 @@ Já na declaração do POD, será necessário atribuir os recursos que serão re
 
 A seguir veremos alguns trechos relacionados as configurações para HPA: 
 
-apiVersion: autoscaling/v2beta2
-kind: HorizontalPodAutoscaler
-[…]
-spec:
-  scaleTargetRef: #Neste trecho você declara qual deployment esse HPA irá monitorar 
-[..]
-  minReplicas: 1 #qual o minimo de PODs  
-  maxReplicas: 4 #quantas replicas podem ser disponibilizadas 
-  metrics:
-    - type: Resource 
-      resource:
-        name: cpu # Qual recursos será monitorado 
-        target:
-          type: Utilization	#tipo de monitoração 
-          averageUtilization: 90  #medida que, se alcançada o HPA irá criar uma nova replica. 
+		apiVersion: autoscaling/v2beta2
+		kind: HorizontalPodAutoscaler
+		[…]
+		spec:
+		  scaleTargetRef: #Neste trecho você declara qual deployment esse HPA irá monitorar 
+		[..]
+		  minReplicas: 1 #qual o minimo de PODs  
+		  maxReplicas: 4 #quantas replicas podem ser disponibilizadas 
+		  metrics:
+			- type: Resource 
+			  resource:
+				name: cpu # Qual recursos será monitorado 
+				target:
+				  type: Utilization	#tipo de monitoração 
+				  averageUtilization: 90  #medida que, se alcançada o HPA irá criar uma nova replica. 
 
 Para monitorar o comportamento do HPA, basta realizar o get pelo ctl: 
 
-kubectl get hpa –watch 
+		kubectl get hpa –watch 
 
-Desta forma você observa o progresso de cada HPA 
+		Desta forma você observa o progresso de cada HPA 
 
-kubectl get hpa --watch
-NAME            REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
-back-end-hpa    Deployment/backend    <unknown>/90%   1         4         0          6s
-front-end-hpa   Deployment/frontend   10%/50%         1         10        1          6d1h
-back-end-hpa    Deployment/backend    100%/90%        1         4         1          15s
-back-end-hpa    Deployment/backend    100%/90%        1         4         2          30s
-back-end-hpa    Deployment/backend    90%/90%         1         4         2          45s
+		kubectl get hpa --watch
+		NAME            REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+		back-end-hpa    Deployment/backend    <unknown>/90%   1         4         0          6s
+		front-end-hpa   Deployment/frontend   10%/50%         1         10        1          6d1h
+		back-end-hpa    Deployment/backend    100%/90%        1         4         1          15s
+		back-end-hpa    Deployment/backend    100%/90%        1         4         2          30s
+		back-end-hpa    Deployment/backend    90%/90%         1         4         2          45s
 
 
-kubectl get pod
-NAME                            READY   STATUS      RESTARTS        AGE
-backend-6cf4645d58-bhsdz        1/1     Running     1 (3h44m ago)   5d14h
-backend-6cf4645d58-dwmm5        1/1     Running     0               44s
+		kubectl get pod
+		NAME                            READY   STATUS      RESTARTS        AGE
+		backend-6cf4645d58-bhsdz        1/1     Running     1 (3h44m ago)   5d14h
+		backend-6cf4645d58-dwmm5        1/1     Running     0               44s
 
 Nesta página (link), foi realizado um texto para medir o tempo de processamento de arquivo com e sem HPA.  
