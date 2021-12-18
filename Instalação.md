@@ -1,9 +1,12 @@
 Instalando o Kubernets, Minikube em Ubuntu. 
 
-* Sistema operacional : Ubuntun Server 20.4.3 
-* 2GB RAM 
-* 2Core de CPU
-* Virtual Box 
+| Lab - Requisitos| 
+|----------------|
+|Sistema operacional : Ubuntun Server 20.4.3|
+|2GB RAM|
+|2Core+ de CPU|
+
+
 ### Kubernetes 
 
 1. Baixando 
