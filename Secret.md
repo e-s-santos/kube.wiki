@@ -2,14 +2,14 @@
 
 Os tipos de secret testadas foram:
 
-1. TLS 
+1. TLS;
 2. Password - (Opaque)
 
 Em ambos os casos, as configurações foram aplicadas por linhas de comandos, desta forma os tratamentos foram melhores que por arquivo yaml; notei que o kubernetes não faz o enconding necessário para o correto funcionamento quando por arquivo, ou seja, se feito o uso de arquivos o encoding devem ser aplicados no dado antes de ser adicionados ao arquivo.
 
 ### Para Password
 
-1. Cria arquivo com a senha
+1. Cria arquivo com a senha;
 2. Executa a linha de comando
 
 Nota.: Consulte as documentações para mais detalhes. 
@@ -21,9 +21,9 @@ kubectl create secret generic 'nome da secret'  --from-file=./'arquivo'
 
 ### Para TLS 
 
-1. Gera o certificado 
-2. Executa a linha de comando 
-3. Referencia no YAML 
+1. Gera o certificado;
+2. Executa a linha de comando; 
+3. Referencia no YAML do ingress, no local correspondente;
 4. Publicar o Ingress
 
 A execução de linha de comando para criar a secret  com OpenSSL: 
