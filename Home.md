@@ -154,22 +154,38 @@ Com isso, o diretório /dataset na VM, será montado/disponibilizado em /dataset
 
 <strong> Services </strong>
 
-Estas configurações basicamente deixa um POD acessível para outro POD e / ou para o mundo externo. Foram usado algumas parametrizações como : ClusterIP, NodeIP e Loadbalance. 
+Estas configurações basicamente deixa um POD acessível para outro POD e / ou para o mundo externo. Foram usado algumas parametrizações como : ClusterIP, NodeIP e Loadbalance.
 
-As configurações seguem de forma semelhante, exceto  por uma particularidade ou outra devido à abrangência e tags necessárias. 
+As configurações seguem de forma semelhante, exceto por uma particularidade ou outra devido à abrangência e tags necessárias.
 
-apiVersion: v1
-kind: Service
-metadata:
-  name: backservice
-spec:
-  type: NodePort
-  selector:
-    app: backend
-  ports:
-    - port: 7777
-      targetPort: 7777
-      nodePort: 30008
+	apiVersion: v1
+	kind: Service
+
+
+	[...]
+	spec:
+	  type: LoadBalancer
+	  ports:
+		- port: 7777
+		  targetPort: 7777
+		  nodePort: 30008
+	  clusterIP: 10.0.171.239
+
+	[...]
+	  type: ClusterIP
+	  ports:
+		- port: 3306
+	  clusterIP: 10.104.233.99
+
+	[...]
+	  type: NodePort
+	  ports:
+		- port: 80
+		  targetPort: 80
+		  nodePort: 30007
+
+
+Este componentes são responsáveis por deixar os PODs acessíveis à outros PODs ou para mundo externo.
 
 
 <strong> Secrets </strong>  
