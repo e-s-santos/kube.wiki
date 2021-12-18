@@ -121,10 +121,9 @@ Neste lab, as ConfigMap foram utilizadas tanto em CronJob e Deployments:
 
 <strong> Volumes </strong>
 
-Existe alguns tipos de volumes, tanto aqueles que podem ser usados no próprio host (como é o caso aqui), como os PV e PVC que podem ser configurados e utilizados com provedores Cloud – maiores detalhes consulte a documentação. Basicamente, deixa um diretório / volume externo disponível dentro do container, assim, arquivos e outros podem ser salvos foram deles (mount point) 
+Existe alguns tipos de volumes, tanto aqueles que podem ser usados no próprio host (como é o caso aqui), quanto aqueles utilizados na Nuvem (os PV e PVC) - maiores detalhes consulte a documentação. Basicamente, deixa um diretório/volume externo disponível dentro do container, assim, arquivos e outros podem ser salvos externamente (mount point) 
 
-No caso de criação de volumes, usaremos o hostPath no Deployment referenciamos um diretório que consta na VM e disponibilizando dentro do container. 
-A seguir, informo que o volume que será utilizado é o diretório /dataset/:
+No caso de criação de volumes usaremos o hostPath no Deployment, referenciando um diretório que consta na VM e disponibilizando dentro do container. A seguir, temos a referencia do diretório externo: 
 
       volumes:
       - name: dataset
@@ -132,7 +131,7 @@ A seguir, informo que o volume que será utilizado é o diretório /dataset/:
           path: /dataset/
           type: DirectoryOrCreate
 
-Posteriormente informamos, onde no pode, será disponibilizado: 
+Posteriormente informamos, onde no POD, será disponibilizado: 
 
       - name: backend
         image: essantos70/emsantos70:back_v2
@@ -147,8 +146,6 @@ Com isso, o diretório /dataset na VM, será montado/disponibilizado em /dataset
 <strong> Services </strong>
 
 Estas configurações basicamente deixa um POD acessível para outro POD e / ou para o mundo externo. Foram usado algumas parametrizações como : ClusterIP, NodeIP e Loadbalance.
-
-As configurações seguem de forma semelhante, exceto por uma particularidade ou outra devido à abrangência e tags necessárias.
 
 	apiVersion: v1
 	kind: Service
@@ -177,16 +174,13 @@ As configurações seguem de forma semelhante, exceto por uma particularidade ou
 		  nodePort: 30007
 
 
-Este componentes são responsáveis por deixar os PODs acessíveis à outros PODs ou para mundo externo.
-
-
 <strong> Secrets </strong>  
 
-As secrets tem algumas funcionalidades, dentre elas, armazenamento de senha e armazenamentos das chaves de certificados para comunicação TLS. Neste lab foram usados ambos modelos citados. 
+As secrets tem algumas funcionalidades, dentre elas, armazenamento de senha e armazenamentos das chaves de certificados para comunicação TLS. 
 
-Note que, existe uma pagina neste wiki para dar mais detalhes tanto em uso com ingress como a passagem de senha para um pod. 
+Note que, existe uma pagina neste wiki para dar mais detalhes tanto em uso com ingress como a passagem de senha para um POD. 
 
-A recuperação da senha a partir de um secret é feito da mesma forma que recuperando o valor de um configMap, basta referenciar do mesmo modo que feito com configMap: 
+A recuperação da senha a partir de um secret é feito da mesma forma que recuperando o valor de um configMap, vejamos um exemplo: 
 
             valueFrom:
               secretKeyRef:
@@ -196,14 +190,16 @@ A recuperação da senha a partir de um secret é feito da mesma forma que recup
 
 <strong> HPA </strong>
 
-Horizontal Auto Scaling Pod (HPA ), tem com a princiapal atribuição o escalonamento horizontal dos PODS, monitorando o uso em recursos atribuidos a um POD e no caso de necessidade multiplicando esses PODs para que possam suportar a carga recebida. 
+Horizontal Auto Scaling Pod (HPA ), tem com a princiapal atribuição o escalonamento horizontal dos PODS, monitorando o uso em recursos atribuídos a ele, e no caso de necessidade multiplicando esses PODs para que possam suportar a carga recebida. 
 Para o uso do HPA, é necessário a ativação do addon "metrics-server" no minikube, caso contrário a funcionalidade não conseguirá monitorar o uso de memoria e CPU para cado POD. 
 	#Ativando o addon 
 	minkube addons list
 	minikube addons enable metrics-server
-Uma forma de visualizar quanto de recurso o POD está utilizando é com o parametro TOP, com ele será possível ver o uso de memoria e CPU, com este comando é possível estudar o uso dos recursos: 
+
+O parâmetro TOP do kubectl é uma outra forma de monitorar quanto de recurso o POD está utilizando, sendo possível fazer os estudos necessários caso não saiba quanto alocar de memoria e cpu. 
 	kubectl top pod 
-Já na declaração do POD, será necessário atribuir os recursos que serão reservados à ele (por POD em execução) , vejamos a seguir a atribuição realizada neste lab: 
+
+Para uso do HPA, será necessário atribuir os recursos que ficarão reservados ao POD em execução. Vejamos a seguir a atribuição realizada neste lab: 
 
 
     spec:
@@ -257,4 +253,4 @@ Para monitorar o comportamento do HPA, basta realizar o get pelo ctl:
 		backend-6cf4645d58-bhsdz        1/1     Running     1 (3h44m ago)   5d14h
 		backend-6cf4645d58-dwmm5        1/1     Running     0               44s
 
-Nesta página <a href="https://github.com/e-s-santos/kube/wiki/HPA---Processamento-de-arquivos"> validação </a>, foi realizado um teste para avaliar o uso de um HPA
+Nesta página <a href="https://github.com/e-s-santos/kube/wiki/HPA---Processamento-de-arquivos"> validação </a>, foi realizado um teste para avaliar o uso de um HPA.
