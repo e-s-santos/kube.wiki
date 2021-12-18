@@ -1,18 +1,18 @@
 ### Detalhes Lab 
 
-Os tipos de secret testadas foram
+Os tipos de secret testadas foram:
 
 1. TLS 
 2. Password - (Opaque)
 
-Em ambos os casos foram usados linhas de comandos. Neste cenários se mostraram melhor dado que por arquivo yaml, notei que o kubernetes não faz o enconding necessário para o funcionamento, sendo necessário o imput antes de realizar o apply (kubectl apply -f <yaml>) 
+Em ambos os casos foram as configurações foram por linhas de comandos. Desta forma os tratamentos foram melhores que por arquivo yaml; notei que o kubernetes não faz o enconding necessário para o correto funcionamento quando por arquivo, ou seja, se feito o uso de arquivos os dados já com encoding devem ser aplicados no arquivo, antes mesmo do apply no kubernetes. 
 
 ### Para Password
 
 1. Cria arquivo
 2. Executa a linha de comando
 
-Nota.: Há outras formas de se fazer
+Nota.: Consulte as documentações para mais detalhes. 
 
 kubectl create secret generic 'nome da secret'  --from-file=./'arquivo' 
 
@@ -24,12 +24,9 @@ kubectl create secret generic 'nome da secret'  --from-file=./'arquivo'
 1. Gera o certificado 
 2. Executa a linha de comando 
 3. Referencia no YAML 
-4. Publica o Ingress
+4. Publicar o Ingress
 
-o certificado inicialmente foi gerado com o mkcert, um projeto disponível aqui no github, posteriormente foi feito uso de um outro teste com openssl, outro exemplo disponível também aqui no github.
-
-A execução de linha de comando para criar a secret : 
-
+A execução de linha de comando para criar a secret  com OpenSSL: 
 
         echo $HOST; echo $KEY_FILE; echo $CERT_FILE </ br>
         lab.com.br.teste </ br>
@@ -48,6 +45,6 @@ Foi referenciado no ingress e posteriormente testado no navegador.
 ![tls3](https://github.com/e-s-santos/kube/blob/main/img/tls3.png)
 
 
-### Leitura: 
+<strong>Leitura: </strong>  
 * https://kubernetes.io/pt-br/docs/tasks/configmap-secret/_print/
 * https://kubernetes.github.io/ingress-nginx/user-guide/tls/
