@@ -265,4 +265,4 @@ Para monitorar o comportamento do HPA, basta realizar o get pelo ctl:
 		backend-6cf4645d58-bhsdz        1/1     Running     1 (3h44m ago)   5d14h
 		backend-6cf4645d58-dwmm5        1/1     Running     0               44s
 
-Nesta página (link), foi realizado um texto para medir o tempo de processamento de arquivo com e sem HPA.  
+Nesta página [https://github.com/e-s-santos/kube/wiki/HPA---Processamento-de-arquivos](validação), foi realizado um texto para medir o tempo de processamento de arquivo com e sem HPA.  
