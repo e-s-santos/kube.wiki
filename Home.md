@@ -42,7 +42,7 @@ A seguir, é possível visualizar o desenho final do laboratório:
 
 ### Alguns detalhes sobre a construção do ambiente
 
-A partir daqui descreveremos um pouco sobre o ambiente e como foi a construção. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um registry (como é o caso de mysql).  
+A partir daqui, descreveremos um pouco sobre o ambiente e como foi a construção. Tendo o código em mãos, é possível construir as imagens que serão usadas nos PODs, esse movimento foi observado em todos os módulos que de algum modo criará um pod, seja para o caso de um deployment seja para o caso dos cronjobs. Imagens também podem ser baixadas de um registry (como é o caso de mysql).  
 
 <strong> Deployment </strong> 
 
