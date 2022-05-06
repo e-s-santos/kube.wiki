@@ -25,6 +25,16 @@ A seguir, é possível visualizar o desenho final do laboratório:
 
 ![LAB](https://github.com/e-s-santos/kube/blob/main/Lab.drawio.png)
 
+A seguir veremos com o usuário interage com a portal : 
+
+![Front](https://github.com/e-s-santos/kube/blob/main/img/Upload%20de%20Arquivos%20com%20PHP.png)
+1. Antes de mais nada, é necessário escolher o dataset
+2. Posteriormente envia-lo
+3. Após recepcionado, o status do arquivo é demonstrado 
+4. Por fim, o usuário poderá ver quando o processamento finalizou
+5. e obter os resultados da analise
+
+
 
 ### Detalhe do LAB 
 |Escopo| Detalhes | 
