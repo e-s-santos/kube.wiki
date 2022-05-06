@@ -1,6 +1,6 @@
 ## Resumo 
 
-Com o objetivo de conhecer algumas das funcionalidades do kubernetes, um laboratório foi montado; um pequeno ambiente será construído permitindo assim, interagir com a ferramenta. A seguir, veremos algumas funcionalidades que foram exploradas: 
+Com o objetivo de conhecer algumas das funcionalidades do kubernetes, um laboratório foi montado, permitindo interagir com a ferramenta. A seguir, veremos algumas funcionalidades que foram exploradas: 
 
 * Deployments > ReplicaSet > Pods 
 * ConfigMap 
