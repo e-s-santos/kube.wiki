@@ -19,7 +19,7 @@ o Usuário deseja fazer o treino de um dataset, deste modo:
 1. O usuário a partir de uma página amigável enviará o dataset para ser analisado 
 2. Um processo informará o ambiente que o arquivo está pronto e pode ser analisado (incluindo o arquivo em base) 
 3. Um segundo processo identificará os arquivos pendentes e informará o backend 
-4. backend fará a analise e entregará o resultado 
+4. backend fará a análise e entregará o resultado (um pouco mais abaixo veremos o front e a entrega dos resultados) 
 
 A seguir, é possível visualizar o desenho final do laboratório: 
 
